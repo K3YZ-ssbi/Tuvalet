@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Şaka Sayfası</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      /* DAHA CANLI ARKA PLAN */
+      html,
+      body {
+        height: 100%;
+        font-family: "Segoe UI", Roboto, Arial, sans-serif;
+        background: radial-gradient(circle at center, #3b005d 0%, #120013 80%);
+        color: #fff;
+      }
+
+      /* KLOZET ARTIK DAHA BELİRGİN VE PARLAK */
+      .bg-toilet::before {
+        content: "🚽";
+        position: fixed;
+        left: 50%;
+        top: 40%;
+        transform: translate(-50%, -50%);
+        font-size: 50vmin;
+        opacity: 0.18; /* ARTIRILDI */
+        filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.3));
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* SOL LALE — OPASİTE VE GLOW ARTTIRILDI */
+      .bg-toilet::after {
+        content: "🌷";
+        position: fixed;
+        left: calc(50% - 32vmin);
+        top: 40%;
+        transform: translate(-50%, -50%);
+        font-size: 23vmin;
+        opacity: 0.28; /* ARTIRILDI */
+        filter: drop-shadow(0 0 25px rgba(255, 50, 160, 0.7));
+        z-index: 0;
+      }
+
+      /* SAĞ LALE */
+      .tulip-right {
+        position: fixed;
+        left: calc(50% + 32vmin);
+        top: 40%;
+        transform: translate(-50%, -50%);
+        font-size: 23vmin;
+        opacity: 0.28;
+        filter: drop-shadow(0 0 25px rgba(255, 50, 160, 0.7));
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .center {
+        position: relative;
+        z-index: 5;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+      }
+
+      .phrase-container {
+        position: relative;
+        display: inline-block;
+      }
+
+      .phrase {
+        font-size: clamp(20px, 5vw, 48px);
+        background: linear-gradient(90deg, #fff, #ffd700, #ff66c4);
+        -webkit-background-clip: text;
+        color: transparent;
+        font-weight: 900;
+        text-shadow: 0 0 18px rgba(255, 0, 170, 0.5);
+        padding: 12px 20px;
+      }
+
+      /* “Sercan Atak” ortadaki yazıya sabit */
+      .credit {
+        position: absolute;
+        right: -10px;
+        bottom: -22px;
+        font-weight: 700;
+        font-size: 14px;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 4px 8px;
+        border-radius: 6px;
+        white-space: nowrap;
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.25);
+      }
+
+      .emojis {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        overflow: hidden;
+        z-index: 3;
+      }
+
+      .emoji {
+        position: absolute;
+        font-size: 30px;
+        filter: drop-shadow(0 6px 10px rgba(0, 0, 0, 0.6));
+      }
+
+      @keyframes floatAcross {
+        0% {
+          transform: translateX(-10vw) translateY(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateX(50vw) translateY(-20vh) rotate(180deg);
+        }
+        100% {
+          transform: translateX(120vw) translateY(-40vh) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      @keyframes floatDown {
+        0% {
+          transform: translateY(-15vh) translateX(0) rotate(0deg);
+          opacity: 0;
+        }
+        10% {
+          opacity: 1;
+        }
+        50% {
+          transform: translateY(35vh) translateX(12vw) rotate(180deg);
+        }
+        100% {
+          transform: translateY(120vh) translateX(24vw) rotate(360deg);
+          opacity: 0;
+        }
+      }
+    </style>
+  </head>
+  <body class="bg-toilet">
+    <div class="tulip-right">🌷</div>
+    <div class="emojis" id="emojis"></div>
+
+    <main class="center">
+      <div class="phrase-container">
+        <div class="phrase">Şu tuvaletin ağzına yüzüne bi edeyim</div>
+        <div class="credit">Sercan Atak</div>
+      </div>
+    </main>
+
+    <script>
+      (function () {
+        const container = document.getElementById("emojis");
+        const EMOJIS = ["💩", "🧻"];
+        const spawnCount = 18;
+
+        function rand(min, max) {
+          return Math.random() * (max - min) + min;
+        }
+        function choose(arr) {
+          return arr[Math.floor(Math.random() * arr.length)];
+        }
+
+        for (let i = 0; i < spawnCount; i++) createEmoji();
+
+        window.addEventListener("click", () => {
+          for (let i = 0; i < 6; i++) createEmoji();
+        });
+
+        function createEmoji() {
+          const el = document.createElement("div");
+          el.className = "emoji";
+          el.textContent = choose(EMOJIS);
+
+          el.style.left = rand(-8, 10) + "vw";
+          el.style.top = rand(40, 95) + "vh";
+          el.style.fontSize = 28 * rand(0.8, 2.1) + "px";
+
+          const useAcross = Math.random() > 0.5;
+          el.style.animation =
+            (useAcross ? "floatAcross" : "floatDown") +
+            ` ${rand(6, 18)}s linear ${rand(0, 6)}s forwards`;
+
+          container.appendChild(el);
+
+          el.addEventListener("animationend", () => {
+            if (el.parentNode) el.parentNode.removeChild(el);
+            setTimeout(() => createEmoji(), rand(400, 2500));
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
